@@ -53,7 +53,7 @@ But if you need to support the case where you accidentally get passed an actual 
 
 `Maybe` makes it extremely clear that we're capable of handling nil cases. `Or` was created to handle cases where we're handling two non-nil types: `Or[String, Num]`.
 
-## How can I specify a fixed length array argument?
+## How to specify a fixed length array argument?
 
 Use Array#*. For example, to specify an array of 5 Strings:
 
