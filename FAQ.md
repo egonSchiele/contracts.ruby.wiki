@@ -62,7 +62,3 @@ Use Array#*. For example, to specify an array of 5 Strings:
 Which Array#* expands to 
 
     Contract [String, String, String, String, String] => Any
-
-## Contracts on modules don't work!
-
-Currently, contracts on modules don't work. See [this issue](https://github.com/egonSchiele/contracts.ruby/issues/44) and the discussion on it for an explanation.
