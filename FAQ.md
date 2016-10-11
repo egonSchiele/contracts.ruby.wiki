@@ -1,25 +1,19 @@
-## It's not obvious what a class initialize should return: self or nil?
+## What return contract should `initialize` have?
 
-`initialize` returns the value of the last statement. If you don't care about what comes out, use the Any class:
+It's recommended that your `initialize` method return `C::Any`.  It doesn't make much sense to return `self` and explicitly define a contract to return `Foo` because the return value of `initialize` does not affect the return value of the class method `Foo#new` (unless you override the class method `new` which you very likely won't be doing).  Meaning, no matter the return value of `initialize` you can do something along the lines of `Foo.new.bar`.
 
-    class Foo
-      Contract nil => Any
-      def initialize
-        @bar = 1
-      end
-    end
-
-Note: you might want to return `self` yourself so you can write statements like `Foo.new.bar = "asd"`:
-
-    class Foo
-      Contract nil => Foo
-      def initialize
-        @bar = 1
-        self
-      end
-    end
-
-But this is something you have to do *yourself*, ruby will not do this for you.
+```ruby
+class Foo
+  Contract nil => C::Any
+  def initialize
+    @bar = 1
+  end
+      
+  def bar
+    @bar
+  end
+end
+```
 
 ## It's not obvious what a class setter should return
 
